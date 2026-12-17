@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SHSM Agency – automatizace, weby a propojení systémů</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="description" content="Automatizujeme opakovanou práci, stavíme weby a propojujeme nástroje, které už používáte. Pro menší firmy, které nechtějí ztrácet čas přepisováním dat.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="SHSM Agency">
+<meta property="og:title" content="SHSM Agency – automatizace, weby a propojení systémů">
+<meta property="og:description" content="Rutinu necháme strojům. Vám zůstane byznys.">
+<meta property="og:url" content="https://shsm.cz/">
+<meta property="og:image" content="https://shsm.cz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030207">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" as="image" href="intro-bubble-2.webp">
+<link rel="preload" as="image" href="intro-text-2.webp">
+<link rel="canonical" href="https://shsm.cz/">
+<link rel="preload" as="font" type="font/woff2" href="fonts/ibm-plex-sans-latin-600-normal.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* Layout: calm single column; two loud moments only (hero flow, savings calculator) */
+:root{
+  /* single committed theme: logo black + indigo-violet light + silver */
+  --bg:#030207; --surface:#0E0C18; --surface2:#161325; --ink:#ECEAF5; --muted:#9C98B3; --line:#221E36; --dot:#25203D;
+  --accent:#8F7BFF; --fill:#5A3CF0; --fill-deep:#2C1A9E; --accent-soft:#1C1640; --on-accent:#FFFFFF; --signal:#B3A4FF; --ok:#6FD3A8; --ph:#2E2366; --ph-ink:#DCD4FF;
+  --display:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,4.8vw,3.6rem);font-weight:600;letter-spacing:-.03em}
+h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;letter-spacing:-.025em}
+h3{font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.eyebrow{font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:60ch}
+.ph{background:var(--ph);color:var(--ph-ink);padding:0 .3em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:700 1rem var(--body);padding:.85em 1.35em;border-radius:6px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s}
+.btn-primary{background:var(--fill);color:var(--on-accent)}
+.btn-primary:hover{background:#6B50FF}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+section{padding-block:clamp(64px,9vw,104px)}
+.sec-head{display:grid;gap:14px;margin-bottom:40px;max-width:720px}
+.alt{background:transparent}
+main>section{position:relative}
+/* one continuous background: a soft violet light that drifts slowly as you scroll */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(42% 38% at var(--gx,78%) var(--gy,28%),color-mix(in srgb,var(--fill) 15%,transparent),transparent 70%),radial-gradient(36% 32% at calc(100% - var(--gx,78%)) calc(100% - var(--gy,28%)),color-mix(in srgb,var(--accent) 8%,transparent),transparent 70%)}
+
+.tile{display:inline-grid;grid-template-columns:1fr 1fr;width:34px;height:34px;background:var(--accent);border-radius:4px;color:var(--on-accent);font:700 .64rem/1 var(--mono);place-items:center;padding:4px;flex:none}
+.tile span:last-child{color:#fff}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.logo img{height:34px;width:auto;display:block}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--mono);font-weight:600;font-size:1.1rem;letter-spacing:.08em}
+.nav-links{display:flex;gap:28px;font-size:.95rem;font-weight:600}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav .btn{padding:.55em 1.1em;font-size:.92rem}
+.menu-btn{display:none}
+@media (max-width:880px){
+  .nav{justify-content:flex-start;gap:10px}
+  .nav .btn{margin-left:auto}
+  .menu-btn{display:inline-grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:4px max(20px,env(safe-area-inset-left,0px)) 12px;font-size:1.05rem}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+  .nav-links a:last-child{border-bottom:0}
+}
+@media (max-width:420px){.logo img{height:28px}.nav .btn{padding:.5em .8em;font-size:.85rem}}
+
+/* hero */
+.hero{padding-block:clamp(44px,7vw,84px);background:radial-gradient(ellipse 45% 70% at 78% 50%,color-mix(in srgb,var(--fill) 32%,transparent),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,56px);align-items:center}
+.hero-grid>*{min-width:0}
+.hero h1 .hl{color:var(--accent)}
+.hero .lead{margin-top:20px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media (max-width:940px){.hero-grid{grid-template-columns:1fr}}
+
+.editor{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.editor-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--ok)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.canvas{background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1.3px);background-size:18px 18px}
+.canvas svg{display:block;width:100%;height:auto}
+.flow-edge{fill:none;stroke:color-mix(in srgb,var(--accent) 40%,var(--dot));stroke-width:2}
+.node rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.node text{fill:var(--ink);font:600 12px var(--body)}
+.node .sub{fill:var(--muted);font:500 9.5px var(--mono)}
+.node .ic{fill:var(--accent-soft)}
+.node .icg{stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.core rect{fill:var(--fill);stroke:none}
+.node rect{rx:8px}
+.core text{fill:var(--on-accent)}
+.core .sub{fill:color-mix(in srgb,var(--on-accent) 75%,var(--accent))}
+.core-ring{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.35}
+.packet{fill:var(--signal)}
+.port{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.editor-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid var(--line);font-size:.9rem}
+.editor-foot .log{font-family:var(--mono);font-size:.78rem;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.editor-foot b{font-family:var(--display);font-size:1.02rem;white-space:nowrap}
+
+/* automation examples */
+.auto-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.auto-head .sec-head{margin:0}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ex{border:1px solid var(--line);border-radius:8px;padding:22px;display:grid;gap:12px;align-content:start;background:color-mix(in srgb,var(--surface) 75%,transparent);cursor:default}
+.ex:hover,.ex.on{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+/* mini when -> then flow that appears on hover */
+.mini{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font:500 .7rem/1.25 var(--mono);color:var(--muted);max-height:0;opacity:0;overflow:hidden;margin-top:-12px;transition:max-height .45s cubic-bezier(.16,1,.3,1),opacity .3s ease,margin .45s cubic-bezier(.16,1,.3,1)}
+.ex:hover .mini,.ex.on .mini{max-height:70px;opacity:1;margin-top:0}
+.mn{padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);text-align:center}
+.mn:last-child{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.mline{position:relative;height:2px;min-width:28px;background:var(--line);border-radius:2px}
+.mline b{position:absolute;top:50%;left:0;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--accent);animation:travel 1.4s ease-in-out infinite;animation-play-state:paused}
+.ex:hover .mline b,.ex.on .mline b{animation-play-state:running}
+@keyframes travel{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+@media (hover:none){.mini{max-height:70px;opacity:1;margin-top:0}.mline b{animation-play-state:running}}
+.ex .area{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex h3{font-family:var(--body);font-size:1.05rem;font-weight:700;letter-spacing:0;line-height:1.35}
+.ex .gain{font:600 .85rem var(--body);color:var(--ok)}
+@media (max-width:900px){.examples{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.examples{grid-template-columns:1fr}}
+
+.also{margin-top:56px;padding-top:32px;border-top:1px solid var(--line);display:grid;grid-template-columns:220px 1fr;gap:24px}
+.also>*{min-width:0}
+.also h3{font-size:1.1rem}
+.also ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 32px}
+.also li b{display:block}
+.also li span{color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.also{grid-template-columns:1fr}.also ul{grid-template-columns:1fr}}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.calc>*{min-width:0;padding:clamp(24px,4vw,40px)}
+.calc-in{display:grid;gap:28px;align-content:center}
+.range{display:grid;gap:10px}
+.range label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:600}
+.range output{font-family:var(--mono);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.calc-out{background:linear-gradient(140deg,var(--fill-deep),var(--fill) 70%,#7B63FF);color:var(--on-accent);display:grid;gap:20px;align-content:center;position:relative;overflow:hidden}
+.calc-out::after{content:"";position:absolute;right:-50px;bottom:-50px;width:200px;height:200px;border:2px solid var(--on-accent);opacity:.18;transform:rotate(18deg)}
+.calc-out small{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.calc-out .big{font-family:var(--display);font-size:clamp(2rem,5vw,3.1rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--on-accent)}
+.calc-out .mid{font-family:var(--display);font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums}
+.calc-stats{display:grid;grid-template-columns:1fr;gap:18px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--on-accent) 22%,transparent);position:relative;z-index:1}
+.calc-stats .mid{font-size:clamp(1.15rem,2.3vw,1.55rem);line-height:1.1;white-space:nowrap}
+.calc-stats span{display:block;margin-top:6px;font-size:.8rem;line-height:1.35;opacity:.78}
+@media (max-width:520px){.calc-stats{gap:12px}.calc-stats .mid{font-size:1.05rem}.calc-stats span{font-size:.72rem}}
+.calc-out p{font-size:.88rem;opacity:.75;max-width:40ch;position:relative;z-index:1}
+.calc-out .btn{justify-self:start;position:relative;z-index:1;background:var(--on-accent);color:var(--fill-deep)}
+.calc-out .btn:hover{background:#E4DEFF}
+@media (max-width:820px){.calc{grid-template-columns:1fr}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:8px;align-content:start;padding-top:16px;border-top:2px solid var(--line);position:relative}
+.steps li::before{content:"0" counter(s);font:500 .78rem var(--mono);color:var(--muted);transition:color .3s}
+/* progress line that fills step by step as you scroll */
+.steps li::after{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 60%,transparent);transform-origin:left;transform:scaleX(var(--f,0))}
+.steps li.lit::before{color:var(--accent)}
+
+/* ===== process: sticky side + scroll-driven timeline ===== */
+.proc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.proc-side{position:sticky;top:120px;display:grid;gap:44px}
+.proc-side .sec-head{margin:0}
+.proc-meter{display:grid;grid-template-columns:auto auto;align-items:baseline;justify-content:start;column-gap:12px;overflow:hidden}
+.proc-now{font:600 clamp(4rem,9vw,7rem)/.9 var(--display);letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums}
+.proc-now.flip{animation:numIn .55s cubic-bezier(.16,1,.3,1)}
+@keyframes numIn{from{transform:translateY(45%);opacity:0}}
+.proc-of{font:500 1rem var(--mono);color:var(--muted)}
+.proc-name{grid-column:1/-1;margin-top:12px;font:500 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.proc-list{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:clamp(28px,6vh,64px)}
+.proc-list::before,.proc-list::after{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:2px;background:var(--line)}
+.proc-list::after{background:linear-gradient(var(--accent),var(--fill));box-shadow:0 0 14px color-mix(in srgb,var(--accent) 60%,transparent);transform-origin:top;transform:scaleY(var(--pf,0))}
+.pstep{display:grid;grid-template-columns:56px minmax(0,1fr);gap:24px;align-items:start;opacity:.38;transition:opacity .5s ease}
+.pstep.done{opacity:.7}
+.pstep.on{opacity:1}
+.pnum{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:500 .85rem var(--mono);color:var(--muted);background:var(--bg);border:1.5px solid var(--line);transition:color .4s,background .4s,border-color .4s,box-shadow .4s}
+.pstep.done .pnum{color:var(--accent);border-color:var(--accent)}
+.pstep.on .pnum{color:var(--on-accent);background:var(--fill);border-color:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--fill) 22%,transparent),0 0 30px color-mix(in srgb,var(--fill) 60%,transparent)}
+.pbody{border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,28px);background:color-mix(in srgb,var(--surface) 75%,transparent);display:grid;gap:12px;transition:border-color .4s ease}
+.pstep.on .pbody{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.pbody h3{font-size:1.35rem}
+.pbody>p{color:var(--muted)}
+.pmeta{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:14px;border-top:1px solid var(--line)}
+.pmeta dt{font:500 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.pmeta dd{margin:0;font-size:.93rem}
+@media (max-width:860px){.proc{grid-template-columns:1fr}.proc-side{position:static}.proc-meter{display:none}}
+@media (max-width:480px){.pmeta{grid-template-columns:1fr}.pstep{grid-template-columns:44px minmax(0,1fr);gap:16px}.pnum{width:44px;height:44px}.proc-list::before,.proc-list::after{left:21px;top:22px;bottom:22px}}
+.steps p{color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* references */
+.refs{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.refs>*{min-width:0}
+.case{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.shot{aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;font:500 .8rem var(--mono);color:var(--muted);background:linear-gradient(135deg,var(--accent-soft),var(--surface));border-bottom:1px solid var(--line)}
+.case-body{padding:22px;display:grid;gap:10px}
+.case-body p{color:var(--muted)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:820px){.reviews{grid-template-columns:1fr}}
+.review{border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:12px;background:color-mix(in srgb,var(--surface) 75%,transparent)}
+.stars{color:var(--accent);letter-spacing:2px}
+.who{font-size:.9rem;color:var(--muted)}
+.who b{color:var(--ink)}
+@media (max-width:820px){.refs{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:radial-gradient(ellipse 60% 60% at 15% 60%,color-mix(in srgb,var(--fill) 40%,transparent),transparent 70%);color:var(--ink);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--on-accent) 22%,transparent) 1px,transparent 1.4px);background-size:22px 22px;mask-image:radial-gradient(ellipse 55% 65% at 85% 60%,#000,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 55% 65% at 85% 60%,#000,transparent 75%)}
+.contact .wrap{position:relative}
+.contact .eyebrow{color:var(--on-accent);opacity:.85}
+.contact .lead{color:color-mix(in srgb,var(--on-accent) 82%,var(--accent))}
+.contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,64px)}
+.contact-grid>*{min-width:0}
+.team{display:flex;flex-wrap:wrap;gap:16px 28px;margin-top:28px}
+.person{display:flex;gap:12px;align-items:center}
+.avatar{width:50px;height:50px;border-radius:8px;background:color-mix(in srgb,var(--on-accent) 18%,var(--accent));display:grid;place-items:center;font:700 .68rem var(--mono)}
+.person span{display:block;opacity:.8;font-size:.86rem}
+.facts{display:grid;gap:14px;margin-top:28px}
+.facts div{display:grid;gap:2px}
+.facts small{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+form{display:grid;gap:14px;background:var(--bg);color:var(--ink);border-radius:10px;padding:clamp(20px,3vw,30px);box-shadow:0 30px 60px -30px rgba(0,0,0,.4);align-self:start}
+label{display:grid;gap:6px;font-size:.9rem;font-weight:600}
+input:not([type=range]),select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.75em .85em;width:100%}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-msg{font-size:.9rem;color:var(--ok);font-weight:600}
+.form-msg.err{color:#FF8A8A}
+.form-note{font-size:.8rem;color:var(--muted)}
+.form-note a,footer.foot .legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+footer.foot .legal{max-width:760px;line-height:1.5}
+.facts .ident{font-size:.88rem;line-height:1.5;opacity:.85}
+/* team: three equal columns, every name the same size */
+/* team: one person per row, name and role on the same line, never split */
+.contact .team{display:grid;grid-template-columns:1fr;gap:0;margin-top:32px;max-width:440px;border-top:1px solid color-mix(in srgb,var(--on-accent) 16%,transparent)}
+.contact .person{display:block;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--on-accent) 16%,transparent)}
+.contact .person>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.contact .person b{font-size:1.05rem;font-weight:700;line-height:1.25;color:var(--ink);white-space:nowrap}
+.contact .person span{font:500 .7rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);opacity:1;text-align:right;white-space:nowrap}
+@media (max-width:380px){.contact .person>div{flex-direction:column;gap:4px}.contact .person span{text-align:left}}
+.privacy{max-width:760px;display:grid;gap:28px}
+.privacy h2{font-size:1.2rem;margin-bottom:8px}
+.privacy p,.privacy li{color:var(--muted)}
+.privacy ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.privacy b{color:var(--ink)}
+.hp{display:none!important}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+
+footer.foot{padding-block:32px;font-size:.88rem;color:var(--muted)}
+footer.foot .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center}
+footer.foot .logo{font-size:1rem}
+
+/* explainer view */
+.explain{padding-block:clamp(40px,6vw,72px) clamp(64px,8vw,96px)}
+.back{display:inline-flex;gap:8px;font-weight:600;color:var(--muted);text-decoration:none;margin-bottom:28px}
+.back:hover{color:var(--ink)}
+.explain .intro{display:grid;gap:18px;max-width:720px}
+.explain .intro p{font-size:1.12rem;color:var(--muted)}
+.explain .intro p b{color:var(--ink)}
+.rule{margin:44px 0;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;max-width:760px}
+.rule>div{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:18px 20px;min-width:0}
+.rule small{display:block;font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.rule .arrow{font:700 1.4rem var(--mono);color:var(--accent)}
+@media (max-width:560px){.rule{grid-template-columns:1fr}.rule .arrow{transform:rotate(90deg);justify-self:center}}
+.groups{display:grid;gap:40px;margin-top:20px}
+.group h2{font-size:1.35rem;margin-bottom:16px}
+.ex-table{display:grid;gap:10px}
+.ex-row{display:grid;grid-template-columns:1fr 1.4fr 150px;gap:20px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:16px 20px}
+.ex-row>*{min-width:0}
+.ex-row .when{font-weight:700}
+.ex-row .when small,.ex-row .then small{display:block;font:500 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ex-row .then{color:var(--muted)}
+.ex-row .save{font:600 .85rem var(--body);color:var(--ok);text-align:right}
+@media (max-width:760px){.ex-row .save{text-align:left}}
+@media (max-width:760px){.ex-row{grid-template-columns:1fr;gap:8px}}
+.need{margin-top:56px;border-radius:10px;background:linear-gradient(140deg,var(--fill-deep),var(--fill));color:var(--on-accent);padding:clamp(24px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.need>div{max-width:60ch;display:grid;gap:8px}
+.need p{opacity:.8}
+.need .btn{background:var(--on-accent);color:var(--fill-deep)}
+
+/* ===== intro: logo reveal, logo flies into the header, curtain lifts ===== */
+:root{--intro-end:.5s;--ease-io:cubic-bezier(.76,0,.24,1);--ease-out:cubic-bezier(.16,1,.3,1)}
+html.no-intro{--intro-end:0s}
+html.intro-on{overflow:hidden}
+html.intro-on header .logo img{opacity:0}
+html{overscroll-behavior-y:none}
+#intro{position:fixed;inset:0;z-index:100;touch-action:none;cursor:pointer}
+#intro.gone{visibility:hidden;pointer-events:none}
+.intro-panel{position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% 46%,color-mix(in srgb,var(--fill) 16%,transparent),transparent 70%),var(--bg);transition:transform 1.05s var(--ease-io)}
+#intro.up .intro-panel{transform:translateY(-100%);transition-delay:.2s}
+.intro-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.6vh,24px);padding:0 24px;text-align:center}
+.intro-logo{position:relative;flex:none;width:min(380px,62vw,44vh);aspect-ratio:760/691;transform-origin:0 0;transition:transform 1.1s var(--ease-io)}
+.intro-logo img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro-bubble{animation:iBubble 1.8s var(--ease-out) .15s both}
+@keyframes iBubble{from{opacity:0;transform:scale(.9)}}
+.intro-text{animation:iText 1.2s var(--ease-out) .6s both}
+@keyframes iText{from{clip-path:inset(100% 0 0 0);transform:translateY(5%)}to{clip-path:inset(0 0 0 0);transform:none}}
+#intro.up .intro-bubble{animation:iBubbleOut .6s var(--ease-io) forwards}
+@keyframes iBubbleOut{to{opacity:0;transform:scale(.85)}}
+/* text lines slide up out of a mask */
+.intro-mask{display:block;overflow:hidden;padding-bottom:.08em}
+.intro-mask>span{display:block;animation:iLine 1s var(--ease-out) both}
+@keyframes iLine{from{transform:translateY(110%)}}
+#intro.up .intro-mask>span{animation:iLineOut .55s var(--ease-io) 0s forwards}
+@keyframes iLineOut{to{transform:translateY(-110%)}}
+.intro-eyebrow{font:500 .74rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.intro-eyebrow>span{animation-delay:1.05s}
+.intro-lines{display:flex;flex-direction:column;align-items:center;font:600 clamp(1.7rem,4.2vw,2.9rem)/1.08 var(--display);letter-spacing:-.035em}
+.intro-lines .intro-mask:nth-child(2)>span{color:var(--accent)}
+.intro-lines .intro-mask:nth-child(1)>span{animation-delay:1.2s}
+.intro-lines .intro-mask:nth-child(2)>span{animation-delay:1.3s}
+.intro-lines .intro-mask:nth-child(3)>span{animation-delay:1.4s;color:var(--accent)}
+@media (max-width:600px){.intro-lines{flex-direction:column}.intro-eyebrow{font-size:.64rem;letter-spacing:.1em}}
+.intro-foot>:first-child{grid-column:2}
+.intro-foot>:last-child{grid-column:3;justify-self:end}
+.intro-foot{position:absolute;left:0;right:0;bottom:max(26px,calc(env(safe-area-inset-bottom,0px) + 14px));display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding:0 max(24px,4vw);font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.intro-foot .intro-mask>span{animation-delay:.3s}
+.intro-hint{display:inline-flex!important;align-items:center;gap:8px}
+.intro-count{font:500 clamp(2.2rem,5vw,3.4rem)/1 var(--mono);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+#intro.stay .intro-count{visibility:hidden}
+html.intro-wait #intro *{animation-play-state:paused}
+html.intro-hold .hero-grid>div>*,html.intro-hold .hero .editor,html.intro-hold .blob{animation-play-state:paused}
+/* the page rises in under the lifting curtain */
+html.revealing #view-main,html.revealing #view-explain{animation:pageIn 1.25s var(--ease-io) .2s both}
+@keyframes pageIn{from{transform:translateY(16vh)}}
+
+/* ===== page entrance ===== */
+.hero-grid>div>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) calc(var(--intro-end) + .1s) both}
+.hero-grid>div>*:nth-child(2){animation-delay:calc(var(--intro-end) + .2s)}
+.hero-grid>div>*:nth-child(3){animation-delay:calc(var(--intro-end) + .3s)}
+.hero-grid>div>*:nth-child(4){animation-delay:calc(var(--intro-end) + .4s)}
+.hero .editor{animation:rise 1s cubic-bezier(.2,.8,.2,1) calc(var(--intro-end) + .35s) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+/* ===== hero bubble (glass blob, echo of the logo) ===== */
+.hero{position:relative;overflow-x:clip;isolation:isolate}
+.hero>.wrap{position:relative;z-index:1}
+.blob{position:absolute;z-index:0;right:-6%;top:50%;width:min(640px,62vw);aspect-ratio:1;margin-top:calc(min(640px,62vw) / -2);pointer-events:none;border-radius:58% 42% 63% 37% / 45% 58% 42% 55%;
+  background:radial-gradient(circle at 72% 22%,rgba(179,164,255,.38),transparent 26%),radial-gradient(circle at 28% 78%,rgba(90,60,240,.5),transparent 45%),radial-gradient(circle at 50% 50%,rgba(14,12,24,.15),rgba(44,26,158,.35) 72%,rgba(143,123,255,.3));
+  box-shadow:inset 0 0 0 1.5px rgba(179,164,255,.5),inset 18px 22px 50px rgba(179,164,255,.22),inset -30px -40px 80px rgba(90,60,240,.55),0 0 120px rgba(90,60,240,.35);
+  animation:blobIn 1.4s cubic-bezier(.2,.8,.2,1) var(--intro-end) both,morph 14s ease-in-out infinite alternate,float 9s ease-in-out infinite}
+@keyframes blobIn{from{opacity:0;scale:.5}}
+@keyframes morph{0%{border-radius:58% 42% 63% 37% / 45% 58% 42% 55%}33%{border-radius:40% 60% 38% 62% / 60% 35% 65% 40%}66%{border-radius:65% 35% 50% 50% / 38% 62% 38% 62%}100%{border-radius:45% 55% 60% 40% / 55% 45% 58% 42%}}
+@keyframes float{50%{transform:translateY(-18px) rotate(6deg)}}
+@media (max-width:940px){.blob{right:-30%;top:auto;bottom:-8%;margin-top:0;width:120vw}}
+
+/* ===== scroll reveal ===== */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),border-color .25s ease}
+.rv.in{opacity:1;transform:none}
+/* section headings: each word slides up from behind an edge */
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.wm>span{display:inline-block;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.rv h2 .wm>span{transform:translateY(110%)}
+.rv.in h2 .wm>span{transform:none}
+@media (prefers-reduced-motion:reduce){.mline b{animation:none}.wm>span{transform:none!important}}
+
+@media (prefers-reduced-motion:reduce){
+  #intro{display:none}
+  :root{--intro-end:0s}
+  header,.hero-grid>div>*,.hero .editor,.blob{animation:none!important}
+  .rv{opacity:1!important;transform:none!important;transition:none!important}
+}
+</style>
+
+<div id="intro" aria-hidden="true">
+  <div class="intro-panel"></div>
+  <div class="intro-stage">
+    <div class="intro-logo">
+      <img class="intro-bubble" src="intro-bubble-2.webp" alt="">
+      <img class="intro-text" src="intro-text-2.webp" alt="">
+    </div>
+    <p class="intro-eyebrow intro-mask"><span>Automatizace · Weby · Propojení systémů</span></p>
+    <p class="intro-lines"><span class="intro-mask"><span>Rutinu necháme strojům.</span></span><span class="intro-mask"><span>Vám zůstane byznys.</span></span></p>
+  </div>
+  <div class="intro-foot">
+    <span class="intro-mask"><span class="intro-hint">Posuňte dolů<svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+    <span class="intro-mask"><span class="intro-count" id="intro-count">000</span></span>
+  </div>
+</div>
+<script>
+(function(){
+  var d=document.documentElement, i=document.getElementById('intro');
+  if(!i) return;
+  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ d.classList.add('no-intro'); i.parentNode.removeChild(i); return; }
+  // always open at the top so the intro is seen on every visit
+  if('scrollRestoration' in history && !location.hash) history.scrollRestoration='manual';
+  var logo=i.querySelector('.intro-logo'), count=document.getElementById('intro-count');
+  var shown=true, busy=false, held=true, timer, started=false;
+  var atTop=Date.now(), wasTop=true, lastWheel=0, absorb=false, absorbT;
+  // Where the big logo has to fly so its lettering lands exactly on the header logo.
+  // The fractions say where the lettering sits inside each image file.
+  function flight(){
+    var h=document.querySelector('header .logo img');
+    if(!h) return 'translateY(-60vh) scale(.3)';
+    var prev=logo.style.transform; logo.style.transition='none'; logo.style.transform='none';
+    var L=logo.getBoundingClientRect(), H=h.getBoundingClientRect();
+    logo.style.transform=prev; void logo.offsetWidth; logo.style.transition='';
+    var sx0=.0026, sy0=.3994, sx1=.9803, hx0=.0179, hy0=.0515, hx1=.9946;
+    var s=((hx1-hx0)*H.width)/((sx1-sx0)*L.width);
+    var tx=(H.left+hx0*H.width)-L.left-s*sx0*L.width;
+    var ty=(H.top+hy0*H.height)-L.top-s*sy0*L.height;
+    return 'translate('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px) scale('+s.toFixed(4)+')';
+  }
+  // after the curtain is up, swallow the rest of the scroll gesture (trackpad momentum)
+  // so the visitor lands exactly on the top of the page
+  function quiet(){ clearTimeout(absorbT); absorbT=setTimeout(function(){ absorb=false; },300); }
+  function leave(){
+    if(!shown || busy) return;
+    shown=false; busy=true; clearTimeout(timer);
+    if(held){ held=false; d.classList.remove('intro-wait','intro-hold'); }
+    window.scrollTo({top:0, behavior:'instant'});
+    var t=flight();
+    d.classList.add('revealing');
+    i.classList.add('up','stay');
+    logo.style.transform=t;
+    setTimeout(function(){ d.classList.remove('revealing'); },1600);
+    // hand over to the real header logo once the flight has landed
+    setTimeout(function(){
+      i.classList.add('gone');
+      window.scrollTo({top:0, behavior:'instant'});
+      d.classList.remove('intro-on');
+      absorb=true; quiet(); busy=false; atTop=Date.now();
+    },1250);
+  }
+  function enter(){
+    if(shown || busy) return;
+    shown=true; busy=true;
+    window.scrollTo({top:0, behavior:'instant'});
+    // start from the header logo, then fly back to the centre while the curtain drops
+    logo.style.transition='none'; logo.style.transform=flight(); void logo.offsetWidth; logo.style.transition='';
+    d.classList.add('intro-on'); i.classList.remove('gone');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      i.classList.remove('up'); logo.style.transform='';
+    }); });
+    setTimeout(function(){ busy=false; },1200);
+  }
+  // loading counter 000 -> 100
+  function runCount(ms){
+    var t0=performance.now();
+    (function step(now){
+      var p=Math.min((now-t0)/ms,1), e=1-Math.pow(1-p,3);
+      count.textContent=('00'+Math.round(e*100)).slice(-3);
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  }
+  addEventListener('scroll',function(){ var t=window.scrollY<=1; if(t && !wasTop) atTop=Date.now(); wasTop=t; },{passive:true});
+  // wheel: keep scrolling up at the very top and the curtain comes back down
+  var pull=0;
+  addEventListener('wheel',function(e){
+    if(absorb){ e.preventDefault(); quiet(); return; }
+    if(shown || busy) e.preventDefault();
+    var now=Date.now(), dy=e.deltaY*(e.deltaMode===1?33:(e.deltaMode===2?window.innerHeight:1));
+    if(now-lastWheel>600) pull=0;
+    lastWheel=now;
+    if(shown){ if(dy>0) leave(); return; }
+    if(dy<0 && window.scrollY<=1 && now-atTop>450){ pull+=-dy; if(pull>=140){ pull=0; enter(); } }
+    else if(dy>0) pull=0;
+  },{passive:false});
+  // clicking the SHSM logo (header or footer) brings the intro back from anywhere
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('.logo');
+    if(!a) return;
+    e.preventDefault();
+    if(!shown) enter();
+  });
+  // touch: swipe up to leave, pull down at the top to come back
+  var y0=null, startTop=false;
+  addEventListener('touchstart',function(e){ y0=e.touches[0].clientY; startTop=window.scrollY<=0; },{passive:true});
+  addEventListener('touchmove',function(e){
+    if(y0===null) return;
+    var dy=e.touches[0].clientY-y0;
+    if(shown){ if(dy<-30){ y0=null; leave(); } }
+    else if(startTop && window.scrollY<=1 && dy>70){ y0=null; enter(); }
+  },{passive:true});
+  addEventListener('touchend',function(){ y0=null; },{passive:true});
+  i.addEventListener('click',leave);
+  addEventListener('keydown',function(e){
+    if(shown){ if(['ArrowDown','PageDown',' ','Enter','Escape'].indexOf(e.key)>-1){ e.preventDefault(); leave(); } }
+    else if(window.scrollY<=1 && ['ArrowUp','PageUp','Home'].indexOf(e.key)>-1){ e.preventDefault(); enter(); }
+  });
+  if(location.hash){
+    // a direct link to a section opens the page, the intro waits above
+    shown=false; held=false; d.classList.add('no-intro'); i.classList.add('up','stay','gone');
+  } else {
+    window.scrollTo(0,0);
+    d.classList.add('intro-on','intro-wait','intro-hold');
+    // start once the logo images are ready; count to 100, then hand over by itself
+    var go=function(){ if(started) return; started=true; d.classList.remove('intro-wait'); runCount(2300); timer=setTimeout(leave,3400); };
+    var imgs=[].slice.call(i.querySelectorAll('img'));
+    if(window.Promise){ Promise.all(imgs.map(function(im){ return im.decode ? im.decode().catch(function(){}) : 0; })).then(go); } else go();
+    setTimeout(go,1500);
+  }
+})();
+</script>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><img src="logo.png" alt="SHSM Agency" width="140" height="34"></a>
+    <nav class="nav-links" id="menu" aria-label="Hlavní menu">
+      <a href="#automatizace">Automatizace</a><a href="#kalkulacka">Kalkulačka</a><a href="#postup">Postup</a><a href="#kontakty">Kontakt</a>
+    </nav>
+    <a class="btn btn-primary" href="#kontakt">Napište nám</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="view-main">
+<section class="hero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Automatizace · Weby · Propojení systémů</p>
+      <h1 style="margin-top:16px">Postaráme se o technologie ve vaší firmě, aby <span class="hl">práce běžela sama</span>.</h1>
+      <p class="lead">Automatizujeme opakovanou práci, stavíme weby a propojujeme nástroje, které už používáte. Pro menší firmy, které nechtějí ztrácet čas přepisováním dat.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#kontakt">Nezávazně se ozvat →</a>
+        <a class="btn btn-ghost" href="#co-jsou-automatizace">Co jsou to automatizace?</a>
+      </div>
+    </div>
+    <figure class="editor" style="margin:0" aria-label="Ukázka automatizace: poptávka z webu se automaticky zpracuje a rozešle do CRM, e-mailu a Slacku">
+      <div class="editor-bar"><span class="dots"><i></i><i></i><i></i></span><span>flow / nova-poptavka</span><span class="live">běží</span></div>
+      <div class="canvas">
+        <svg id="flow" viewBox="0 0 600 360" role="img" aria-hidden="true">
+          <defs>
+            <path id="e1" d="M168 80 C 230 80, 220 180, 254 180"/>
+            <path id="e2" d="M168 280 C 230 280, 220 180, 254 180"/>
+            <path id="e3" d="M346 180 C 390 180, 390 72, 432 72"/>
+            <path id="e4" d="M346 180 L 432 180"/>
+            <path id="e5" d="M346 180 C 390 180, 390 288, 432 288"/>
+          </defs>
+          <use href="#e1" class="flow-edge on"/><use href="#e2" class="flow-edge on"/>
+          <use href="#e3" class="flow-edge on"/><use href="#e4" class="flow-edge on"/><use href="#e5" class="flow-edge on"/>
+
+          <circle class="core-ring" cx="300" cy="180" r="66"><animate attributeName="r" values="58;74;58" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="3s" repeatCount="indefinite"/></circle>
+
+          <!-- packets -->
+          <circle class="packet" r="5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+          <circle class="packet" r="5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle>
+          <circle class="packet" r="4"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+          <circle class="packet" r="4"><animateMotion dur="1.4s" begin=".9s" repeatCount="indefinite"><mpath href="#e4"/></animateMotion></circle>
+          <circle class="packet" r="4"><animateMotion dur="1.8s" begin="1.4s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle>
+
+          <!-- inputs -->
+          <g class="node" transform="translate(28 52)">
+            <rect width="140" height="56" rx="12"/>
+            <rect class="ic" x="10" y="12" width="32" height="32" rx="8"/>
+            <path class="icg" d="M18 21h16M18 28h16M18 35h9"/>
+            <text x="52" y="27">Formulář</text><text class="sub" x="52" y="42">web · nová zpráva</text>
+            <circle class="port" cx="140" cy="28" r="4"/>
+          </g>
+          <g class="node" transform="translate(28 252)">
+            <rect width="140" height="56" rx="12"/>
+            <rect class="ic" x="10" y="12" width="32" height="32" rx="8"/>
+            <path class="icg" d="M17 20h18v15H17z M17 21l9 7 9-7"/>
+            <text x="52" y="27">E-mail</text><text class="sub" x="52" y="42">info@ · příchozí</text>
+            <circle class="port" cx="140" cy="28" r="4"/>
+          </g>
+          <!-- core -->
+          <g class="node core" transform="translate(254 146)">
+            <rect width="92" height="68" rx="16"/>
+            <text x="46" y="32" text-anchor="middle" style="font:800 15px var(--display)">SHSM</text>
+            <text class="sub" x="46" y="50" text-anchor="middle">zpracování</text>
+          </g>
+          <!-- outputs -->
+          <g class="node" transform="translate(432 44)">
+            <rect width="140" height="56" rx="12"/>
+            <rect class="ic" x="10" y="12" width="32" height="32" rx="8"/>
+            <path class="icg" d="M26 19a5 5 0 1 1 0 10a5 5 0 1 1 0-10M17 37c2-5 16-5 18 0"/>
+            <text x="52" y="27">CRM</text><text class="sub" x="52" y="42">kontakt založen</text>
+            <circle class="port" cx="0" cy="28" r="4"/>
+          </g>
+          <g class="node" transform="translate(432 152)">
+            <rect width="140" height="56" rx="12"/>
+            <rect class="ic" x="10" y="12" width="32" height="32" rx="8"/>
+            <path class="icg" d="M17 34l18-13-6 17-3-6z"/>
+            <text x="52" y="27">Odpověď</text><text class="sub" x="52" y="42">klientovi do 30 s</text>
+            <circle class="port" cx="0" cy="28" r="4"/>
+          </g>
+          <g class="node" transform="translate(432 260)">
+            <rect width="140" height="56" rx="12"/>
+            <rect class="ic" x="10" y="12" width="32" height="32" rx="8"/>
+            <path class="icg" d="M20 34v-6a6 6 0 0 1 12 0v6zM18 34h16M24 37h4"/>
+            <text x="52" y="27">Upozornění</text><text class="sub" x="52" y="42">obchodníkovi</text>
+            <circle class="port" cx="0" cy="28" r="4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="editor-foot"><span class="log" id="flowlog">09:14:05 · Načteno jméno, firma a rozpočet</span><b>30 s místo 4 h</b></div>
+    </figure>
+  </div>
+</section>
+
+<section id="automatizace" class="alt">
+  <div class="wrap">
+    <div class="auto-head">
+      <div class="sec-head">
+        <p class="eyebrow">Automatizace</p>
+        <h2>Práce, kterou dnes děláte ručně, se může dělat sama</h2>
+        <p class="lead">Pár příkladů, co pro firmy nastavujeme. Každá firma je jiná, proto začínáme tím, že se podíváme, kde vám utíká nejvíc času.</p>
+      </div>
+      <a class="btn btn-ghost" href="#co-jsou-automatizace">Co jsou to automatizace? →</a>
+    </div>
+    <div class="examples">
+      <article class="ex"><span class="area">Poptávky</span><h3>Poptávka z webu se sama zapíše do CRM a zákazník hned dostane odpověď</h3><span class="gain">Odpověď do minuty místo druhého dne</span></article>
+      <article class="ex"><span class="area">Faktury</span><h3>Faktury, které přijdou e-mailem, se samy nahrají do účetnictví</h3><span class="gain">Žádné ruční opisování</span></article>
+      <article class="ex"><span class="area">E-shop</span><h3>Objednávka z e-shopu se propíše do skladu a dopravci a zákazník dostane číslo zásilky</h3><span class="gain">Méně chyb při expedici</span></article>
+      <article class="ex"><span class="area">Rezervace</span><h3>Rezervace se zapíše do kalendáře a den předem odejde zákazníkovi SMS připomínka</h3><span class="gain">Méně zapomenutých termínů</span></article>
+      <article class="ex"><span class="area">Reporty</span><h3>Každé pondělí ráno přijde přehled tržeb, objednávek a poptávek za minulý týden</h3><span class="gain">Žádné skládání tabulek</span></article>
+      <article class="ex"><span class="area">Dokumenty</span><h3>Smlouvy a nabídky se vyplní z šablony podle údajů o zákazníkovi</h3><span class="gain">Nabídka za pár minut</span></article>
+      <article class="ex"><span class="area">Fakturace</span><h3>Po zaplacení objednávky se faktura sama vystaví a odešle zákazníkovi</h3><span class="gain">Žádné ruční vystavování</span></article>
+      <article class="ex"><span class="area">E-maily</span><h3>Příchozí e-maily se samy roztřídí a důležité dorazí správnému člověku</h3><span class="gain">Nic nezapadne</span></article>
+      <article class="ex"><span class="area">Zákazníci</span><h3>Nový zákazník dostane uvítací e-mail a po zakázce prosbu o recenzi na Googlu</h3><span class="gain">Víc recenzí bez práce</span></article>
+    </div>
+
+    <div class="also">
+      <h3>A k tomu</h3>
+      <ul>
+        <li><b>Weby na míru</b><span>Rychlé weby a e-shopy, které jsou rovnou napojené na vaše systémy.</span></li>
+        <li><b>Propojení systémů</b><span>CRM, účetnictví, e-shop, tabulky. Aby si data předávaly samy.</span></li>
+        <li><b>Hosting a správa</b><span>Domény, firemní e-maily, zálohy a aktualizace.</span></li>
+        <li><b>Technická pomoc</b><span>Když potřebujete něco jiného, zeptejte se. Nejspíš to vyřešíme.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="kalkulacka">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Kalkulačka</p>
+      <h2>Kolik vás ruční práce stojí za rok</h2>
+      <p class="lead">Posuňte jezdce a uvidíte, kolik vás dnes opakovaná ruční práce stojí. Spočítáno z vašich vlastních čísel.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-in">
+        <div class="range"><label for="c-hours">Hodin rutiny týdně na člověka <output id="o-hours" for="c-hours">8 h</output></label><input type="range" id="c-hours" min="1" max="56" value="8"></div>
+        <div class="range"><label for="c-people">Počet lidí <output id="o-people" for="c-people">3</output></label><input type="range" id="c-people" min="1" max="25" value="3"></div>
+        <div class="range"><label for="c-rate">Náklad na hodinu práce <output id="o-rate" for="c-rate">450 Kč</output></label><input type="range" id="c-rate" min="134.4" max="1500" step="any" value="450"></div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div><small>Ruční práce vás stojí ročně</small><div class="big" id="r-money">518 400 Kč</div></div>
+        <div class="calc-stats">
+          <div><div class="mid" id="r-month">43 200 Kč</div><span>odchází každý měsíc</span></div>
+        </div>
+        <p>Tolik vás dnes stojí práce, která se opakuje pořád dokola. Na úvodním hovoru zjistíme, kolik z ní může dělat počítač za vás.</p>
+        <a class="btn btn-primary" href="#kontakt">Probrat to s námi →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="postup" class="alt">
+  <div class="wrap proc">
+    <div class="proc-side">
+      <div class="sec-head"><p class="eyebrow">Postup</p><h2>Jak spolupráce probíhá</h2><p class="lead">Čtyři kroky od prvního hovoru po automatizaci, která běží sama. Vždycky víte, co se děje a co je na vás.</p></div>
+      <div class="proc-meter" aria-hidden="true"><span class="proc-now">01</span><span class="proc-of">/ 04</span><span class="proc-name">Úvodní hovor</span></div>
+    </div>
+    <ol class="proc-list">
+      <li class="pstep" data-name="Úvodní hovor"><div class="pnum">01</div><div class="pbody"><h3>Úvodní hovor</h3><p>Vysvětlíte nám, jak ve firmě pracujete a co vás zdržuje. Společně najdeme, co má smysl řešit jako první.</p><dl class="pmeta"><div><dt>Vy</dt><dd>Popíšete, co ve firmě děláte pořád dokola.</dd></div><div><dt>Výsledek</dt><dd>Seznam míst, kde vám utíká nejvíc času.</dd></div></dl></div></li>
+      <li class="pstep" data-name="Návrh a cena"><div class="pnum">02</div><div class="pbody"><h3>Návrh a cena</h3><p>Pošleme konkrétní řešení, cenu a termín. Přesně víte, co dostanete a za kolik.</p><dl class="pmeta"><div><dt>Vy</dt><dd>Návrh schválíte, nebo ho společně upravíme.</dd></div><div><dt>Výsledek</dt><dd>Jasná cena a termín ještě před začátkem.</dd></div></dl></div></li>
+      <li class="pstep" data-name="Realizace"><div class="pnum">03</div><div class="pbody"><h3>Realizace</h3><p>Postavíme a otestujeme. Po celou dobu jsme s vámi v průběžné komunikaci.</p><dl class="pmeta"><div><dt>Vy</dt><dd>Dáte nám přístupy a vyzkoušíte výsledek.</dd></div><div><dt>Výsledek</dt><dd>Hotové a otestované řešení.</dd></div></dl></div></li>
+      <li class="pstep" data-name="Provoz"><div class="pnum">04</div><div class="pbody"><h3>Provoz</h3><p>Spustíme, zaškolíme vás a dál hlídáme, že vše běží.</p><dl class="pmeta"><div><dt>Vy</dt><dd>Užíváte si ušetřený čas.</dd></div><div><dt>Výsledek</dt><dd>Automatizace, která běží sama.</dd></div></dl></div></li>
+    </ol>
+  </div>
+</section>
+
+
+<section id="kontakt" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Kontakt</p>
+      <h2 style="margin-top:14px">Napište, co vás zdržuje. Ozveme se do 24 hodin.</h2>
+      <p class="lead" style="margin-top:16px">Jsme SHSM, malý tým, který firmám vrací čas. Nepřidáváme vám další software. Propojíme ten, který už máte, a postaráme se, aby fungoval i za rok. Technice rozumíme do hloubky, vysvětlit ji umíme lidsky.</p>
+      <div class="team">
+        <div class="person"><div><b>Samuel Schneiderka</b><span>Weby a vývoj</span></div></div>
+        <div class="person"><div><b>Filip Hořejš</b><span>Automatizace</span></div></div>
+        <div class="person"><div><b>Richard Polach</b><span>Péče o klienty</span></div></div>
+      </div>
+      <div class="facts">
+        <div><small>E-mail</small><a href="mailto:info@shsm.cz">info@shsm.cz</a></div>
+        <div><small>Telefon</small><a href="tel:+420721900916">+420 721 900 916</a></div>
+      </div>
+    </div>
+    <form id="poptavka" novalidate>
+      <div class="row2">
+        <label for="f-jmeno">Jméno<input id="f-jmeno" name="jmeno" autocomplete="name"></label>
+        <label for="f-email">E-mail<input id="f-email" name="email" type="email" autocomplete="email"></label>
+      </div>
+      <label for="f-zajem">Mám zájem o
+        <select id="f-zajem" name="zajem"><option>Automatizaci</option><option>Nový web</option><option>Propojení systémů</option><option>Něco jiného</option></select>
+      </label>
+      <label for="f-zprava">Co vás zdržuje?<textarea id="f-zprava" name="zprava" placeholder="Např. faktury ručně přepisujeme do účetnictví a na poptávky odpovídáme pozdě."></textarea></label>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-primary" type="submit">Odeslat</button>
+      <p class="form-note">Údaje použijeme jen k odpovědi na vaši zprávu. <a href="#osobni-udaje">Jak s nimi zacházíme</a></p>
+      <p class="form-msg" id="f-msg" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<main id="view-explain" hidden>
+<div class="wrap explain">
+  <a class="back" href="#">← Zpět na hlavní stránku</a>
+  <div class="intro">
+    <p class="eyebrow">Vysvětlení bez odborných slov</p>
+    <h1>Co jsou to automatizace?</h1>
+    <p>Automatizace je <b>pravidlo, podle kterého počítač sám udělá práci, kterou dnes děláte ručně.</b> Funguje podobně jako trvalý příkaz v bance: jednou ho nastavíte a pak se to děje samo, pořád stejně a bez zapomínání.</p>
+    <p>Každá automatizace má dvě části: <b>když se stane tohle</b>, <b>udělej tamto</b>. Nejde o žádnou novou aplikaci. Propojujeme nástroje, které už používáte, jako je e-mail, tabulky, účetnictví nebo e-shop.</p>
+  </div>
+
+  <div class="rule" aria-label="Princip automatizace">
+    <div><small>Když</small>přijde nová faktura e-mailem</div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div><small>Udělej</small>nahraj ji do účetnictví a pošli upozornění</div>
+  </div>
+
+  <div class="groups">
+    <div class="group">
+      <h2>Zákazníci a poptávky</h2>
+      <div class="ex-table">
+        <div class="ex-row"><div class="when"><small>Když</small>Někdo vyplní formulář na webu</div><div class="then"><small>Udělej</small>Zapiš ho do CRM, pošli mu potvrzení a dej vědět obchodníkovi</div><span class="save">Odpověď do minuty</span></div>
+        <div class="ex-row"><div class="when"><small>Když</small>Zákazník si zarezervuje termín</div><div class="then"><small>Udělej</small>Zapiš ho do kalendáře a den předem mu pošli SMS připomínku</div><span class="save">Méně „nedorazil“</span></div>
+        <div class="ex-row"><div class="when"><small>Když</small>Přijde e-mail na info@</div><div class="then"><small>Udělej</small>Rozpoznej, o co jde, a přepošli ho správnému člověku</div><span class="save">Nic nezapadne</span></div>
+        <div class="ex-row"><div class="when"><small>Když</small>Zakázka je dokončená</div><div class="then"><small>Udělej</small>Za 3 dny pošli zákazníkovi prosbu o recenzi na Googlu</div><span class="save">Víc recenzí</span></div>
+      </div>
+    </div>
+    <div class="group">
+      <h2>Faktury a peníze</h2>
+      <div class="ex-table">
+        <div class="ex-row"><div class="when"><small>Když</small>Přijde faktura od dodavatele</div><div class="then"><small>Udělej</small>Ulož ji do účetnictví a do sdílené složky</div><span class="save">Žádné opisování</span></div>
+        <div class="ex-row"><div class="when"><small>Když</small>Zákazník zaplatí objednávku</div><div class="then"><small>Udělej</small>Vystav fakturu a pošli mu ji e-mailem</div><span class="save">Žádné ruční vystavování</span></div>
+        <div class="ex-row"><div class="when"><small>Když</small>Faktura je 3 dny po splatnosti</div><div class="then"><small>Udělej</small>Pošli zákazníkovi slušnou upomínku</div><span class="save">Rychlejší platby</span></div>
+      </div>
+    </div>
+    <div class="group">
+      <h2>E-shop a provoz</h2>
+      <div class="ex-table">
+        <div class="ex-row"><div class="when"><small>Když</small>Přijde objednávka</div><div class="then"><small>Udělej</small>Odečti zboží ze skladu, objednej dopravce a pošli zákazníkovi číslo zásilky</div><span class="save">Méně chyb</span></div>
+        <div class="ex-row"><div class="when"><small>Když</small>Je pondělí 7:00</div><div class="then"><small>Udělej</small>Pošli vedení přehled tržeb a objednávek za minulý týden</div><span class="save">Report bez práce</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="need">
+    <div><h2 style="font-size:1.4rem">Co k tomu potřebujete vy?</h2><p>Nic technického. Stačí nám popsat, co ve firmě děláte pořád dokola. Návrh, nastavení i hlídání necháte na nás.</p></div>
+    <a class="btn btn-primary" href="#kontakt">Popsat, co vás zdržuje →</a>
+  </div>
+</div>
+</main>
+
+<main id="view-privacy" hidden>
+<div class="wrap explain">
+  <a class="back" href="#">← Zpět na hlavní stránku</a>
+  <div class="privacy">
+    <div class="intro"><p class="eyebrow">Osobní údaje</p><h1>Zpracování osobních údajů</h1><p>Když nám napíšete přes formulář nebo e-mail, zpracováváme vaše osobní údaje. Tady najdete, jak s nimi zacházíme.</p></div>
+    <div><h2>Kdo údaje zpracovává</h2><p><b>SHSM Agency</b> – Samuel Schneiderka, Ke Koryčce 1545/25, 742 21 Kopřivnice, IČO 24961604, fyzická osoba zapsaná v živnostenském rejstříku. Kontakt: info@shsm.cz, +420 721 900 916.</p></div>
+    <div><h2>Jaké údaje a proč</h2><p>Z formuláře zpracováváme jméno, e-mail, zvolenou službu a text zprávy. Používáme je jen k tomu, abychom vám odpověděli a případně připravili nabídku. Právním základem je jednání před uzavřením smlouvy na vaši žádost (čl. 6 odst. 1 písm. b) GDPR).</p></div>
+    <div><h2>Jak dlouho je uchováváme</h2><p>Po dobu vyřizování vaší poptávky. Když spolupráce nevznikne, zprávu smažeme nejpozději do jednoho roku. Když vznikne, údaje uchováváme po dobu spolupráce a tak dlouho, jak to vyžadují účetní a daňové předpisy.</p></div>
+    <div><h2>Kdo další k údajům má přístup</h2><p>Nikomu je neprodáváme. Používáme jen služby, bez kterých by web a e-mail nefungovaly:</p><ul><li><b>Web3Forms</b> – doručení zprávy z formuláře na náš e-mail,</li><li><b>Google (Google Workspace)</b> – naše e-mailová schránka,</li><li><b>Cloudflare</b> – provoz webu.</li></ul><p style="margin-top:8px">Některé z těchto služeb mohou údaje zpracovávat i mimo Evropskou unii, a to na základě záruk, které GDPR pro takový přenos vyžaduje.</p></div>
+    <div><h2>Cookies</h2><p>Web nepoužívá žádné sledovací ani reklamní cookies, proto po vás nechce souhlas.</p></div>
+    <div><h2>Vaše práva</h2><p>Máte právo požádat o přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování nebo přenos a vznést námitku. Stačí napsat na info@shsm.cz. Když se vám nebude líbit, jak s údaji zacházíme, můžete podat stížnost u Úřadu pro ochranu osobních údajů (uoou.gov.cz).</p></div>
+  </div>
+</div>
+</main>
+
+<main id="view-operator" hidden>
+<div class="wrap explain">
+  <a class="back" href="#">← Zpět na hlavní stránku</a>
+  <div class="privacy">
+    <div class="intro"><p class="eyebrow">Kontakt</p><h1>Kontakt</h1><p>Napište nebo zavolejte. Ozveme se do 24 hodin.</p></div>
+    <div><h2>Spojte se s námi</h2><p>E-mail: <a href="mailto:info@shsm.cz">info@shsm.cz</a><br>Telefon: <a href="tel:+420721900916">+420 721 900 916</a></p></div>
+    <div><h2>Tým</h2><p><b>Samuel Schneiderka</b> – weby a vývoj<br><b>Filip Hořejš</b> – automatizace<br><b>Richard Polach</b> – péče o klienty</p></div>
+    <div><h2>Fakturační údaje</h2><p><b>SHSM Agency</b><br>Samuel Schneiderka<br>Ke Koryčce 1545/25, 742 21 Kopřivnice<br>IČO: 24961604<br>Fyzická osoba zapsaná v živnostenském rejstříku</p></div>
+    <div><a class="btn btn-primary" href="#kontakt">Napsat poptávku →</a></div>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="logo.png" alt="SHSM Agency" width="140" height="34"></a>
+    <span>Automatizace, weby a propojení systémů pro menší firmy</span>
+    <span class="legal">© <span id="yr">2026</span> SHSM · <a href="#osobni-udaje">Zpracování osobních údajů</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var svg = document.getElementById('flow');
+  if (reduce && svg && svg.pauseAnimations) { svg.pauseAnimations(); }
+  var fmt = new Intl.NumberFormat('cs-CZ');
+
+  // views: main page vs. explainer
+  var vMain = document.getElementById('view-main'), vEx = document.getElementById('view-explain');
+  function pageTop(){ return 0; }
+  var yrEl = document.getElementById('yr'); if (yrEl) yrEl.textContent = new Date().getFullYear();
+  function route(e){
+    var h = location.hash.slice(1);
+    var ex = h === 'co-jsou-automatizace', pv = h === 'osobni-udaje', op = h === 'kontakty' || h === 'provozovatel';
+    var vPriv = document.getElementById('view-privacy'), vOp = document.getElementById('view-operator');
+    vEx.hidden = !ex; if (vPriv) vPriv.hidden = !pv; if (vOp) vOp.hidden = !op; vMain.hidden = ex || pv || op;
+    if (ex || pv || op) { window.scrollTo(0, pageTop()); return; }
+    var t = h && document.getElementById(h);
+    if (t) t.scrollIntoView(); else if (!h && e) window.scrollTo(0, pageTop());
+  }
+  window.addEventListener('hashchange', route);
+
+  var mb = document.getElementById('menu-btn'), menu = document.getElementById('menu');
+  function setMenu(o){ menu.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Zavřít menu' : 'Otevřít menu'); }
+  if (mb && menu) {
+    mb.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+    menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+  }
+  route();
+
+  var lines = ['09:14:02 · Nová poptávka z webu','09:14:05 · Načteno jméno, firma a rozpočet','09:14:07 · Kontakt založen v CRM','09:14:31 · Odeslána osobní odpověď','09:14:32 · Upozornění obchodníkovi'];
+  var li = 1, log = document.getElementById('flowlog');
+  if (!reduce && log) setInterval(function(){ li = (li+1)%lines.length; log.textContent = lines[li]; }, 2200);
+
+  var h = document.getElementById('c-hours'), p = document.getElementById('c-people'), r = document.getElementById('c-rate');
+  // numbers roll to their new value instead of jumping
+  var tw = {};
+  function tween(id, to, suffix){
+    var el = document.getElementById(id), s = tw[id] || { v: to }, from = s.v;
+    cancelAnimationFrame(s.raf); tw[id] = s;
+    if (reduce || from === to) { s.v = to; el.textContent = fmt.format(to) + suffix; return; }
+    var t0 = performance.now(), dur = 600;
+    (function step(now){
+      var q = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - q, 3);
+      s.v = Math.round(from + (to - from) * e);
+      el.textContent = fmt.format(s.v) + suffix;
+      if (q < 1) s.raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  function calc(){
+    var hours = +h.value, people = +p.value, raw = +r.value;
+    var MIN = 134.4; // minimální hodinová mzda 2026 (22 400 Kč / měsíc)
+    var rate = raw < 145 ? MIN : Math.round(raw / 10) * 10;
+    var saved = Math.round(hours * people * 48);
+    document.getElementById('o-hours').textContent = hours + ' h';
+    document.getElementById('o-people').textContent = people;
+    document.getElementById('o-rate').textContent = rate === MIN ? '134,40 Kč (min. mzda)' : fmt.format(rate) + ' Kč';
+    tween('r-money', Math.round(saved * rate), ' Kč');
+    // the same cost in units people feel: working days, money per month, share of a full-time job
+    tween('r-month', Math.round(saved * rate / 12), ' Kč');
+  }
+  [h,p,r].forEach(function(el){ el.addEventListener('input', calc); });
+  calc();
+
+  document.getElementById('poptavka').addEventListener('submit', function(e){
+    e.preventDefault();
+    var m = document.getElementById('f-msg');
+    var ok = document.getElementById('f-jmeno').value.trim() && /^\S+@\S+\.\S+$/.test(document.getElementById('f-email').value.trim());
+    m.hidden = false; m.classList.remove('err');
+    if (!ok) { m.textContent = 'Vyplňte prosím jméno a platný e-mail.'; m.classList.add('err'); return; }
+    // Web3Forms: the free service that delivers the form to your e-mail.
+    // Paste the access key you get by e-mail from web3forms.com here.
+    var W3F_KEY = '70194969-9268-4953-ab79-295d653527d3';
+    if (!W3F_KEY) { m.textContent = 'Ukázka: formulář zatím nikam neodesílá.'; return; }
+    var f = e.target, btn = f.querySelector('button[type=submit]');
+    btn.disabled = true; m.textContent = 'Odesílám…';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: W3F_KEY,
+        subject: 'Nová poptávka z webu SHSM',
+        from_name: 'Web SHSM',
+        name: f.jmeno.value.trim(),
+        email: f.email.value.trim(),
+        zajem: f.zajem.value,
+        zprava: f.zprava.value.trim(),
+        botcheck: f.botcheck.checked
+      })
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (!res.success) throw new Error(res.message);
+      m.textContent = 'Děkujeme, zpráva dorazila. Ozveme se do 24 hodin.';
+      f.reset();
+    }).catch(function(){
+      m.textContent = 'Zprávu se nepodařilo odeslat. Napište nám prosím na info@shsm.cz.';
+      m.classList.add('err');
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  // split section headings into words for the slide-up reveal
+  [].forEach.call(document.querySelectorAll('#view-main section:not(.hero) h2'), function(hd){
+    var words = hd.textContent.trim().split(/\s+/);
+    hd.textContent = '';
+    words.forEach(function(w, k){
+      var o = document.createElement('span'), s = document.createElement('span');
+      o.className = 'wm'; s.textContent = w; s.style.transitionDelay = (k * 45) + 'ms';
+      o.appendChild(s); hd.appendChild(o);
+      if (k < words.length - 1) hd.appendChild(document.createTextNode(' '));
+    });
+  });
+
+  // example cards: a small 'when -> then' flow shows on hover (always visible on touch screens)
+  var flows = [['Formulář na webu','CRM + odpověď'],['Faktura v e-mailu','Účetnictví'],['Objednávka','Sklad + dopravce'],['Rezervace','Kalendář + SMS'],['Pondělí 7:00','Přehled tržeb'],['Nový zákazník','Smlouva ze šablony'],['Platba přijata','Faktura odeslána'],['E-mail na info@','Správný člověk'],['Hotová zakázka','Prosba o recenzi']];
+  [].forEach.call(document.querySelectorAll('#view-main .examples .ex'), function(ex, k){
+    var f = flows[k]; if (!f) return;
+    var m = document.createElement('div');
+    m.className = 'mini'; m.setAttribute('aria-hidden', 'true');
+    m.innerHTML = '<span class="mn"></span><i class="mline"><b></b></i><span class="mn"></span>';
+    m.children[0].textContent = f[0]; m.children[2].textContent = f[1];
+    ex.appendChild(m);
+    ex.addEventListener('click', function(){ ex.classList.toggle('on'); });
+  });
+
+  // process steps: the line fills step by step as you scroll
+  var stepsEl = document.querySelector('#view-main .steps');
+  if (stepsEl) {
+    var lis = [].slice.call(stepsEl.children);
+    var stepFill = function(){
+      var r = stepsEl.getBoundingClientRect(), vh = window.innerHeight;
+      var q = reduce ? 1 : Math.min(Math.max((vh * 0.8 - r.top) / (r.height + vh * 0.35), 0), 1);
+      lis.forEach(function(li, k){
+        var f = Math.min(Math.max(q * lis.length - k, 0), 1);
+        li.style.setProperty('--f', f.toFixed(3));
+        li.classList.toggle('lit', f >= 0.999);
+      });
+    };
+    addEventListener('scroll', stepFill, { passive: true });
+    addEventListener('resize', stepFill);
+    stepFill();
+  }
+
+  // process timeline: the step nearest the middle of the screen lights up, the rail fills
+  var procList = document.querySelector('#view-main .proc-list');
+  if (procList) {
+    var ps = [].slice.call(procList.children), pNow = document.querySelector('.proc-now'), pName = document.querySelector('.proc-name'), pCur = -1;
+    var procUpd = function(){
+      var mid = window.innerHeight * 0.55, act = 0;
+      ps.forEach(function(li, k){ if (li.getBoundingClientRect().top < mid) act = k; });
+      var r0 = procList.getBoundingClientRect();
+      var fill = reduce ? 1 : Math.min(Math.max((mid - r0.top - 28) / Math.max(1, r0.height - 56), 0), 1);
+      procList.style.setProperty('--pf', fill.toFixed(3));
+      if (act === pCur) return;
+      pCur = act;
+      ps.forEach(function(li, k){ li.classList.toggle('on', k === act); li.classList.toggle('done', k < act); });
+      if (pNow) { pNow.textContent = '0' + (act + 1); pNow.classList.remove('flip'); void pNow.offsetWidth; pNow.classList.add('flip'); }
+      if (pName) pName.textContent = ps[act].getAttribute('data-name');
+    };
+    addEventListener('scroll', procUpd, { passive: true });
+    addEventListener('resize', procUpd);
+    procUpd();
+  }
+
+  // background light drifts from top-right to bottom-left over the length of the page
+  var root = document.documentElement, glowTick = false;
+  function glow(){
+    glowTick = false;
+    var max = Math.max(1, root.scrollHeight - window.innerHeight), q = Math.min(Math.max(window.scrollY / max, 0), 1);
+    root.style.setProperty('--gx', (78 - 56 * q).toFixed(1) + '%');
+    root.style.setProperty('--gy', (28 + 44 * Math.sin(q * Math.PI)).toFixed(1) + '%');
+  }
+  if (!reduce) addEventListener('scroll', function(){ if (!glowTick) { glowTick = true; requestAnimationFrame(glow); } }, { passive: true });
+  glow();
+
+  // sections fade in as you scroll to them
+  if (!reduce && 'IntersectionObserver' in window) {
+    var rv = document.querySelectorAll('#view-main section:not(.hero) .sec-head, #view-main .ex, #view-main .also, #view-main .calc, #view-main .steps li, #view-main .review, #view-main .contact-grid>*');
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in'); io.unobserve(e.target);
+        // the calculator counts up from zero the first time it comes into view
+        if (e.target.classList.contains('calc')) { tw['r-money'] = { v: 0 }; tw['r-month'] = { v: 0 }; calc(); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function(el){
+      var idx = [].indexOf.call(el.parentElement.children, el);
+      el.style.transitionDelay = (idx % 3) * 90 + 'ms';
+      el.classList.add('rv');
+      io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
